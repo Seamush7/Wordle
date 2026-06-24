@@ -61,13 +61,21 @@ class WordleApp:
             messagebox.showerror("Wordle", "Not a valid word")
             return
         
+        word = self.current_word
+        yellow_cells = {}
         for i in range(5):
             letter = guess[i]
             label = self.grid_labels[self.current_row][i]
             if letter == self.current_word[i]:
                 label.config(bg='green', fg='white')
-            elif letter in self.current_word:
+                word = word.replace(letter, '', 1)
+                if letter in yellow_cells:
+                    self.grid_labels[self.current_row][yellow_cells[letter]].config(bg='grey', fg='white')
+                    yellow_cells.pop(letter)
+            elif letter in word:
                 label.config(bg='yellow', fg='black')
+                yellow_cells[letter] = i
+                word = word.replace(letter, '', 1)
             else:
                 label.config(bg='grey', fg='white')
 
